@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Write shot briefs for AI video tools and review SRT captions in your browser.">
+  <title>Creator Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Creator Toolkit</h1>
+      <p>Plan a video before the edit. Check your captions before export.</p>
+      <nav aria-label="Tools"><a href="#shot-brief">AI Shot Brief</a><a href="#caption-check">Caption Check</a></nav>
+    </header>
+
+    <section id="shot-brief" class="panel" aria-labelledby="shot-title">
+      <div class="section-header"><div><h2 id="shot-title">AI Shot Brief</h2><p>Turn a concept into a timed shot list and a prompt for an AI video tool.</p></div><button id="shot-sample" type="button" class="secondary">Load sample brief</button></div>
+      <div class="workspace">
+        <form id="shot-form">
+          <label>Video title <input name="title" required maxlength="120"></label>
+          <label>Audience <input name="audience" required maxlength="140"></label>
+          <div class="fields">
+            <label>Aspect ratio <select name="format"><option>9:16 vertical</option><option>16:9 landscape</option><option>1:1 square</option></select></label>
+            <label>Duration (seconds) <input name="seconds" type="number" value="30" min="2" max="600" required></label>
+          </div>
+          <label>Visual style <input name="style" required maxlength="240"></label>
+          <label>Shot descriptions <textarea name="scenes" rows="5" required maxlength="7000" placeholder="One shot per line, 2–12 shots"></textarea></label>
+          <button type="submit">Build shot brief</button>
+          <p id="shot-status" class="status" role="status"></p>
+        </form>
+        <div class="result">
+          <div class="result-header"><h3>Prompt and shot list</h3><button id="save-brief" class="secondary" type="button" disabled>Download Markdown</button></div>
+          <pre id="brief-result" tabindex="0">Build a brief to see the prompt here.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="caption-check" class="panel" aria-labelledby="caption-title">
+      <div class="section-header"><div><h2 id="caption-title">Caption Check</h2><p>Review SubRip captions for timing, overlaps and readability.</p></div><button id="caption-sample" type="button" class="secondary">Load sample captions</button></div>
+      <div class="workspace">
+        <form id="caption-form">
+          <label for="caption-file">Open an SRT file <input id="caption-file" type="file" accept=".srt,text/plain"></label>
+          <label>Caption text <textarea id="caption-source" rows="10" maxlength="500000" required placeholder="Paste .srt captions here"></textarea></label>
+          <button type="submit">Check captions</button>
+          <p id="caption-status" class="status" role="status"></p>
+        </form>
+        <div class="result">
+          <div class="result-header"><h3>Review findings</h3></div>
+          <ul id="caption-results"><li>Run a check to see the findings here.</li></ul>
+        </div>
+      </div>
+    </section>
+    <footer>Briefs and caption files stay in your browser.</footer>
+  </main>
+</body>
+</html>
